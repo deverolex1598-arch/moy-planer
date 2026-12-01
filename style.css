@@ -5,7 +5,7 @@ nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--ca
 body.theme-beige{--bg:#fbf7ef;--card:#fffdf8;--ink:#594d40;--muted:#9b8c79;--accent:#ba9470;--soft:#f1e7d8;--line:#e9ddcb}
 body.theme-green{--bg:#f5faf5;--card:#fff;--ink:#43594b;--muted:#82978a;--accent:#82a98d;--soft:#e5f0e7;--line:#dce9de}
 body.theme-lavender{--bg:#f8f7fd;--card:#fff;--ink:#4d4b67;--muted:#9290ad;--accent:#9994c9;--soft:#eeecfa;--line:#e3e0f3}
-body.theme-dark{--bg:#22232b;--card:#2e303a;--ink:#f1eaf0;--muted:#aaa2b2;--accent:#d49bb5;--soft:#443744;--line:#48414e;--good:#80a88b}
+
 .donut-wrap {
   display: flex;
   flex-direction: column;
