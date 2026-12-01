@@ -382,3 +382,31 @@ body.theme-custom .item.done .itemtext{color:var(--muted)}
 /* Подсказка о доступности облачной синхронизации */
 .account-sync-note{margin:10px 0 16px;padding:11px 13px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:var(--soft);color:var(--ink);font-size:12px;line-height:1.55}
 .account-sync-note strong{color:var(--accent)}
+
+/* 14 палитр оформления в стиле приложения «Мой бюджет» */
+body.theme-soft{--bg:#f7f4ef;--card:#fffdfa;--ink:#27352f;--muted:#839087;--accent:#7f9b8d;--soft:#d8e4dc;--line:#e8c8c2;--good:#7f9b8d;background:var(--bg);color:var(--ink)}
+body.theme-sage{--bg:#edf3ee;--card:#fbfdfb;--ink:#283b31;--muted:#7b8d80;--accent:#6f9a80;--soft:#d5e6d9;--line:#e9d3cb;--good:#6f9a80;background:var(--bg);color:var(--ink)}
+body.theme-sand{--bg:#f4eee4;--card:#fffdf8;--ink:#3c342b;--muted:#928574;--accent:#a58b68;--soft:#e8dcc8;--line:#e8c9b9;--good:#a58b68;background:var(--bg);color:var(--ink)}
+body.theme-lavender{--bg:#f1eef7;--card:#fffefe;--ink:#342d43;--muted:#8c849b;--accent:#9585b2;--soft:#e2dced;--line:#e8d6df;--good:#9585b2;background:var(--bg);color:var(--ink)}
+body.theme-rose{--bg:#fff0f3;--card:#fffafb;--ink:#49313d;--muted:#9a7e8a;--accent:#d58ca8;--soft:#f4d5e0;--line:#e9b7c9;--good:#d58ca8;background:var(--bg);color:var(--ink)}
+body.theme-dark{--bg:#202a27;--card:#2b3733;--ink:#f2f3ee;--muted:#aab7ae;--accent:#91b49e;--soft:#40594b;--line:#75564f;--good:#91b49e;background:var(--bg);color:var(--ink)}
+body.theme-ocean{--bg:#eaf2f7;--card:#fbfdff;--ink:#263b4a;--muted:#718596;--accent:#5b91b5;--soft:#d4e6f1;--line:#e4c7bd;--good:#5b91b5;background:var(--bg);color:var(--ink)}
+body.theme-sky{--bg:#edf6fb;--card:#ffffff;--ink:#263b50;--muted:#7b8ea4;--accent:#6d9fc8;--soft:#d8ebf7;--line:#f0d9d0;--good:#6d9fc8;background:var(--bg);color:var(--ink)}
+body.theme-mint{--bg:#eaf5f0;--card:#fbfffd;--ink:#263e34;--muted:#718d80;--accent:#579a7a;--soft:#cfe8da;--line:#e8d6c9;--good:#579a7a;background:var(--bg);color:var(--ink)}
+body.theme-peach{--bg:#fff1e8;--card:#fffaf6;--ink:#49362d;--muted:#9b8376;--accent:#d28d6b;--soft:#f2d7c8;--line:#e9c1b2;--good:#d28d6b;background:var(--bg);color:var(--ink)}
+body.theme-cocoa{--bg:#eee7df;--card:#fbf8f4;--ink:#3d3029;--muted:#8d7b70;--accent:#9b745c;--soft:#e5d3c4;--line:#d9b9aa;--good:#9b745c;background:var(--bg);color:var(--ink)}
+body.theme-graphite{--bg:#e9ecef;--card:#fcfcfd;--ink:#303942;--muted:#7d8791;--accent:#6d8499;--soft:#d4dce4;--line:#d9c7c5;--good:#6d8499;background:var(--bg);color:var(--ink)}
+body.theme-cherry{--bg:#f8edf0;--card:#fffafb;--ink:#472e39;--muted:#967986;--accent:#b45f7a;--soft:#ead0da;--line:#e4b7c7;--good:#b45f7a;background:var(--bg);color:var(--ink)}
+body.theme-olive{--bg:#f0f2e8;--card:#fdfdf8;--ink:#3a402e;--muted:#858b73;--accent:#87965b;--soft:#dce3c9;--line:#e4d3bd;--good:#87965b;background:var(--bg);color:var(--ink)}
+body.theme-soft .quote,body.theme-sage .quote,body.theme-sand .quote,body.theme-lavender .quote,body.theme-rose .quote,body.theme-dark .quote,body.theme-ocean .quote,body.theme-sky .quote,body.theme-mint .quote,body.theme-peach .quote,body.theme-cocoa .quote,body.theme-graphite .quote,body.theme-cherry .quote,body.theme-olive .quote{background:var(--soft);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+body.theme-soft .card,body.theme-sage .card,body.theme-sand .card,body.theme-lavender .card,body.theme-rose .card,body.theme-dark .card,body.theme-ocean .card,body.theme-sky .card,body.theme-mint .card,body.theme-peach .card,body.theme-cocoa .card,body.theme-graphite .card,body.theme-cherry .card,body.theme-olive .card{background:var(--card);border-color:var(--line)}
+body.theme-soft .primary,body.theme-sage .primary,body.theme-sand .primary,body.theme-lavender .primary,body.theme-rose .primary,body.theme-dark .primary,body.theme-ocean .primary,body.theme-sky .primary,body.theme-mint .primary,body.theme-peach .primary,body.theme-cocoa .primary,body.theme-graphite .primary,body.theme-cherry .primary,body.theme-olive .primary{background:var(--accent);color:white;box-shadow:none}
+body.theme-soft .ghost,body.theme-soft .mini,body.theme-sage .ghost,body.theme-sage .mini,body.theme-sand .ghost,body.theme-sand .mini,body.theme-lavender .ghost,body.theme-lavender .mini,body.theme-rose .ghost,body.theme-rose .mini,body.theme-dark .ghost,body.theme-dark .mini,body.theme-ocean .ghost,body.theme-ocean .mini,body.theme-sky .ghost,body.theme-sky .mini,body.theme-mint .ghost,body.theme-mint .mini,body.theme-peach .ghost,body.theme-peach .mini,body.theme-cocoa .ghost,body.theme-cocoa .mini,body.theme-graphite .ghost,body.theme-graphite .mini,body.theme-cherry .ghost,body.theme-cherry .mini,body.theme-olive .ghost,body.theme-olive .mini{background:var(--card);border-color:var(--line);color:var(--ink)}
+body.theme-soft nav,body.theme-sage nav,body.theme-sand nav,body.theme-lavender nav,body.theme-rose nav,body.theme-dark nav,body.theme-ocean nav,body.theme-sky nav,body.theme-mint nav,body.theme-peach nav,body.theme-cocoa nav,body.theme-graphite nav,body.theme-cherry nav,body.theme-olive nav{background:var(--card);border-color:var(--line)}
+body.theme-soft nav button.active,body.theme-sage nav button.active,body.theme-sand nav button.active,body.theme-lavender nav button.active,body.theme-rose nav button.active,body.theme-dark nav button.active,body.theme-ocean nav button.active,body.theme-sky nav button.active,body.theme-mint nav button.active,body.theme-peach nav button.active,body.theme-cocoa nav button.active,body.theme-graphite nav button.active,body.theme-cherry nav button.active,body.theme-olive nav button.active{background:var(--soft);color:var(--accent);box-shadow:none}
+.theme-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.theme-choice{min-height:58px;border:2px solid white;box-shadow:0 0 0 1px var(--line);border-radius:14px;font-weight:800}
+.theme-choice.active{border:2px solid var(--ink);background:var(--soft);box-shadow:0 0 0 1px var(--ink)}
+.custom-color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.custom-color-grid label{font-size:11px}
+@media(max-width:380px){.theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
