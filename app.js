@@ -34,7 +34,8 @@ function normalizeState(data) {
   s.notes = Array.isArray(s.notes) ? s.notes : [];
   s.archive = Array.isArray(s.archive) ? s.archive : [];
   s.quotes = Array.isArray(s.quotes) ? s.quotes : [];
-  s.theme = s.theme || "pink";
+  s.theme = s.theme === "pink" ? "rose" : (s.theme || "soft");
+  s.customTheme = s.customTheme && typeof s.customTheme === "object" ? s.customTheme : {};
   s.reminder = s.reminder || "20:00";
   s.reminderEnabled = Boolean(s.reminderEnabled);
   s.dailyHabits.forEach(h => {
@@ -62,7 +63,29 @@ function quote() {
 }
 
 function applyTheme() {
-  document.body.className = state.theme === "pink" ? "" : "theme-" + state.theme;
+  const defaults = THEME_PALETTES.soft;
+  const key = state.theme || "soft";
+  let t = THEME_PALETTES[key] || defaults;
+  if (key === "custom") {
+    const c = state.customTheme || {};
+    t = [...defaults];
+    t[0] = c.bg || defaults[0];
+    t[1] = c.card || defaults[1];
+    t[5] = c.accent || defaults[5];
+  }
+  ["--bg","--card","--surface2","--ink","--muted","--accent","--soft","--rose","--lav"].forEach((name,i) => document.documentElement.style.setProperty(name,t[i]));
+  document.body.className = key === "dark" ? "theme-dark" : "";
+}
+
+const THEME_PALETTES={"soft":["#f7f4ef","#fffdfa","#f0ebe4","#27352f","#839087","#7f9b8d","#d8e4dc","#e8c8c2","#ded8eb"],"sage":["#edf3ee","#fbfdfb","#e2ebe4","#283b31","#7b8d80","#6f9a80","#d5e6d9","#e9d3cb","#dce6df"],"sand":["#f4eee4","#fffdf8","#ece3d6","#3c342b","#928574","#a58b68","#e8dcc8","#e8c9b9","#e3d8c9"],"lavender":["#f1eef7","#fffefe","#e8e3f0","#342d43","#8c849b","#9585b2","#e2dced","#e8d6df","#ddd5eb"],"rose":["#fff0f3","#fffafb","#f8e2e8","#49313d","#9a7e8a","#d58ca8","#f4d5e0","#e9b7c9","#ead9e7"],"dark":["#202a27","#2b3733","#35433d","#f2f3ee","#aab7ae","#91b49e","#40594b","#75564f","#51465f"],"ocean":["#eaf2f7","#fbfdff","#dce9f0","#263b4a","#718596","#5b91b5","#d4e6f1","#e4c7bd","#d5ddea"],"sky":["#edf6fb","#ffffff","#e0eff8","#263b50","#7b8ea4","#6d9fc8","#d8ebf7","#f0d9d0","#dce5f2"],"mint":["#eaf5f0","#fbfffd","#dceee5","#263e34","#718d80","#579a7a","#cfe8da","#e8d6c9","#d9e8df"],"peach":["#fff1e8","#fffaf6","#f6e2d6","#49362d","#9b8376","#d28d6b","#f2d7c8","#e9c1b2","#eadbd4"],"cocoa":["#eee7df","#fbf8f4","#e2d7cb","#3d3029","#8d7b70","#9b745c","#e5d3c4","#d9b9aa","#d7c9bc"],"graphite":["#e9ecef","#fcfcfd","#dde2e7","#303942","#7d8791","#6d8499","#d4dce4","#d9c7c5","#d3d5df"],"cherry":["#f8edf0","#fffafb","#efdae1","#472e39","#967986","#b45f7a","#ead0da","#e4b7c7","#e2d5e5"],"olive":["#f0f2e8","#fdfdf8","#e4e8d8","#3a402e","#858b73","#87965b","#dce3c9","#e4d3bd","#d9ddce"]};
+const THEME_LABELS={"soft":"Эстетичная","sage":"Мятная","sand":"Песочная","lavender":"Лавандовая","rose":"Розовая","dark":"Тёмная","ocean":"Океан","sky":"Небо","mint":"Свежая мята","peach":"Персиковая","cocoa":"Какао","graphite":"Графит","cherry":"Вишнёвая","olive":"Оливковая"};
+
+function openSettings() {
+  tab = "settings";
+  const swatches = Object.entries(THEME_PALETTES).map(([key,p]) => `<button class="theme-swatch ${state.theme===key?"selected":""}" data-theme="${key}" style="background:${p[0]};color:${key==="dark"?"#fff":"#27352f"}"><span>${THEME_LABELS[key]}${state.theme===key?" ✓":""}</span></button>`).join("");
+  const custom = state.customTheme || {};
+  $("#view").innerHTML = section("Настройки оформления","Готовые темы · 14 вариантов") +
+    `<div class="card"><div class="theme-options">${swatches}</div><h3>Своя палитра</h3><div class="custom-colors"><label>Фон<input id="customBg" type="color" value="${custom.bg||"#f7f4ef"}"></label><label>Карточки<input id="customCard" type="color" value="${custom.card||"#fffdfa"}"></label><label>Акцент<input id="customAccent" type="color" value="${custom.accent||"#7f9b8d"}"></label></div><button class="primary" id="applyCustomTheme">Применить свои цвета</button></div>`;
 }
 
 function dayTasks(day) {
@@ -81,7 +104,7 @@ function render() {
   });
   $$("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   let v = $("#view");
-  ({home, week, habits, notes, archive, stats}[tab] || home)(v);
+  if (tab === "settings") openSettings(); else ({home, week, habits, notes, archive, stats}[tab] || home)(v);
 }
 
 function section(title, sub = "") {
@@ -421,21 +444,22 @@ function init() {
   }
 }
 
-$("#settingsBtn")?.addEventListener("click", () => {
-  tab = "settings";
-  const themes = ["pink","beige","green","lavender","dark"];
-  const labels = ["Розовая","Бежевая","Зелёная","Лавандовая","Тёмная"];
-  $("#view").innerHTML = section("Настройки","Выбери оформление планера") +
-    `<div class="card"><h3>Темы</h3><div class="theme-options">${themes.map((t,i) => `<button class="theme-choice ${state.theme===t?"active":""}" data-theme="${t}">${labels[i]}</button>`).join("")}</div></div>`;
-});
+$("#settingsBtn")?.addEventListener("click", openSettings);
+$("#quoteBtn")?.addEventListener("dblclick", openSettings);
 
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-theme]");
-  if (!b) return;
-  state.theme = b.dataset.theme;
-  save();
-  applyTheme();
-  $("#view").querySelectorAll("[data-theme]").forEach(x => x.classList.toggle("active",x.dataset.theme === state.theme));
+  if (b) {
+    state.theme = b.dataset.theme;
+    save(); applyTheme(); openSettings();
+    return;
+  }
+  if (e.target.closest("#applyCustomTheme")) {
+    const bg=$("#customBg")?.value, card=$("#customCard")?.value, accent=$("#customAccent")?.value;
+    if (!bg || !card || !accent) return;
+    state.customTheme={bg,card,accent}; state.theme="custom";
+    save(); applyTheme(); openSettings();
+  }
 });
 
 init();
