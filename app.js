@@ -320,19 +320,18 @@ function standardWeeklySettingsHtml() {
 }
 
 function settingsView(v) {
-  const themes = ["pink","peach","blue","beige","green","lavender","brown","dark","mint","rose","sky","graphite"];
-  const labels = ["Розовая","Персиковая","Голубая","Бежевая","Шалфейная","Лавандовая","Шоколадная","Ночная","Мятная","Пудровая","Небесная","Графитовая"];
+  const themes = ["soft","sage","sand","lavender","rose","dark","ocean","sky","mint","peach","cocoa","graphite","cherry","olive"];
+  const labels = ["Эстетичная","Мятная","Песочная","Лавандовая","Розовая","Тёмная","Океан","Небо","Свежая мята","Персиковая","Какао","Графит","Вишнёвая","Оливковая"];
   const customTheme = state.customTheme && typeof state.customTheme === "object" ? state.customTheme : {bg:"#fff5f4",card:"#fffdfb",ink:"#68434a",accent:"#e58da2"};
   const weekly = state.weeklyHabits || [];
   const menuTabs = [{id:"week",label:"Неделя"},{id:"cycle",label:"Цикл"},{id:"diary",label:"Дневник"},{id:"calendar",label:"Календарь"}];
   v.innerHTML = section("Настройки","Оформление и редактирование ♡") +
     `<div class="card"><h3>Что показывать в меню</h3><p class="muted">Скрытые вкладки можно вернуть здесь в любой момент.</p>${menuTabs.map(x=>`<div class="item menu-setting"><span class="itemtext">${x.label}</span><button class="mini ${!(state.hiddenTabs||[]).includes(x.id)?"active":""}" data-toggle-tab="${x.id}">${(state.hiddenTabs||[]).includes(x.id)?"Показать":"Скрыть"}</button></div>`).join("")}<div class="soft-caption">Вкладка «Сегодня» всегда остаётся доступной. Остальные разделы можно скрывать и возвращать.</div></div>
-    <div class="card" id="themeSettings"><h3>Оформление</h3><p class="muted">Выбери готовую палитру или собери собственную.</p><div class="theme-options">${themes.map((t,i) => `<button class="theme-choice ${state.theme===t?"active":""}" data-theme="${t}">${labels[i]}</button>`).join("")}</div>
+    <div class="card" id="themeSettings"><h3>Оформление</h3><p class="muted">Выбери готовую палитру или собери собственную.</p><div class="theme-options">${themes.map((t,i) => `<button class="theme-choice ${state.theme===t?"active":""}" data-theme="${t}">${labels[i]}${state.theme===t?" ✓":""}</button>`).join("")}</div>
     <div class="custom-theme-panel"><h3>Мои цвета</h3><p class="muted">Настрой фон, карточки, текст и главный цвет кнопок.</p><div class="custom-color-grid">
-      <label>Фон страницы<input type="color" data-custom-theme-color="bg" value="${escapeHtml(customTheme.bg||"#fff5f4")}"></label>
-      <label>Карточки<input type="color" data-custom-theme-color="card" value="${escapeHtml(customTheme.card||"#fffdfb")}"></label>
-      <label>Цвет текста<input type="color" data-custom-theme-color="ink" value="${escapeHtml(customTheme.ink||"#68434a")}"></label>
-      <label>Акцент и кнопки<input type="color" data-custom-theme-color="accent" value="${escapeHtml(customTheme.accent||"#e58da2")}"></label>
+      <label>Фон<input type="color" data-custom-theme-color="bg" value="${escapeHtml(customTheme.bg||"#f7f4ef")}"></label>
+      <label>Карточки<input type="color" data-custom-theme-color="card" value="${escapeHtml(customTheme.card||"#fffdfa")}"></label>
+      <label>Акцент<input type="color" data-custom-theme-color="accent" value="${escapeHtml(customTheme.accent||"#7f9b8d")}"></label>
     </div><div class="row between custom-theme-actions"><span class="muted">${state.theme==="custom"?"Твоя палитра активна":"Нажми «Применить мои цвета», чтобы включить"}</span><button class="primary" type="button" data-apply-custom-theme>Применить мои цвета</button></div>
     <button class="mini" type="button" data-reset-custom-theme>Вернуть исходные цвета</button></div></div>
     <div class="card"><h3>Стандартные ежедневные дела</h3><p class="muted">Можно добавить дело в ежедневный список или скрыть его. Скрытые дела останутся здесь.</p>
